@@ -33,7 +33,7 @@ public class SystemController {
 
     @PreAuthorize(value = "hasAuthority('"+ Permission.SYSTEM_ACCESS +"')")
     @GetMapping
-    public ResponseEntity<ApiResponse<UserTransactionResponse>> status(@RequestParam("startDate") LocalDate startDate){
+    public ResponseEntity<ApiResponse<UserTransactionResponse>> getUserTransactions(@RequestParam("startDate") LocalDate startDate){
         return new ResponseEntity<>(
                 ApiResponse.<UserTransactionResponse>builder()
                         .successful(true)

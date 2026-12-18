@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .oauth2ResourceServer(resourceServer ->
                        resourceServer.jwt(Customizer.withDefaults())
-                               .authenticationEntryPoint(new CsstomAuthenticationEntryPoint())
+                               .authenticationEntryPoint(new CustomAuthenticationEntryPoint())
                 )
                 .authorizeHttpRequests(authorize ->
                     authorize.anyRequest().authenticated()

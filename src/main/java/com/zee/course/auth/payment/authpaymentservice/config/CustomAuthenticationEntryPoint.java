@@ -20,7 +20,7 @@ import java.io.IOException;
  * @date : 29 Sep, 2026
  */
 
-public class CsstomAuthenticationEntryPoint  implements AuthenticationEntryPoint {
+public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     @Override
     public void commence(@NotNull HttpServletRequest request, @NotNull HttpServletResponse response,
