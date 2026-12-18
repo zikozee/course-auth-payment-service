@@ -4,13 +4,11 @@ package com.zee.course.auth.payment.authpaymentservice.controller;
 import com.zee.course.auth.payment.authpaymentservice.datatype.MessageType;
 import com.zee.course.auth.payment.authpaymentservice.dto.ApiResponse;
 import com.zee.course.auth.payment.authpaymentservice.dto.UserTransactionResponse;
-import com.zee.course.auth.payment.authpaymentservice.permission.Permission;
 import com.zee.course.auth.payment.authpaymentservice.service.PaymentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -31,7 +29,6 @@ import java.time.LocalDate;
 public class SystemController {
     private final PaymentService paymentService;
 
-    @PreAuthorize(value = "hasAuthority('"+ Permission.SYSTEM_ACCESS +"')")
     @GetMapping
     public ResponseEntity<ApiResponse<UserTransactionResponse>> getUserTransactions(@RequestParam("startDate") LocalDate startDate){
         return new ResponseEntity<>(

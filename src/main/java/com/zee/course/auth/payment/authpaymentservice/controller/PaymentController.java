@@ -6,15 +6,12 @@ import com.zee.course.auth.payment.authpaymentservice.dto.ApiResponse;
 import com.zee.course.auth.payment.authpaymentservice.dto.CreatePaymentRequestDto;
 import com.zee.course.auth.payment.authpaymentservice.dto.CreatePaymentResponseDto;
 import com.zee.course.auth.payment.authpaymentservice.dto.StatusResponseDto;
-import com.zee.course.auth.payment.authpaymentservice.permission.Permission;
 import com.zee.course.auth.payment.authpaymentservice.service.PaymentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,29 +27,27 @@ import org.springframework.web.bind.annotation.*;
 public class PaymentController {
     private final PaymentService paymentService;
 
-    @PreAuthorize(value = "hasAuthority('"+ Permission.INITIATE +"')")
+
     @PostMapping(path = "initiate", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<CreatePaymentResponseDto>> initiatePayment(@Valid @RequestBody CreatePaymentRequestDto requestDto,
-                                                       JwtAuthenticationToken token){
+    public ResponseEntity<ApiResponse<CreatePaymentResponseDto>> initiatePayment(@Valid @RequestBody CreatePaymentRequestDto requestDto){
         return new ResponseEntity<>(
                 ApiResponse.<CreatePaymentResponseDto>builder()
                         .successful(true)
                         .messageType(MessageType.SUCCESS)
-                        .data(paymentService.initiatePayment(requestDto, token))
+                        .data(paymentService.initiatePayment(requestDto))
                         .build(),
                 HttpStatus.OK
         );
     }
 
-    @PreAuthorize(value = "hasAuthority('"+ Permission.STATUS +"')")
+
     @GetMapping(path = "status")
-    public ResponseEntity<ApiResponse<StatusResponseDto>> status(@RequestParam("transactionReference") String transactionReference,
-                                                    JwtAuthenticationToken token){
+    public ResponseEntity<ApiResponse<StatusResponseDto>> status(@RequestParam("transactionReference") String transactionReference){
         return new ResponseEntity<>(
                 ApiResponse.<StatusResponseDto>builder()
                         .successful(true)
                         .messageType(MessageType.SUCCESS)
-                        .data(paymentService.getPaymentStatus(transactionReference, token))
+                        .data(paymentService.getPaymentStatus(transactionReference))
                         .build(),
                 HttpStatus.OK
         );
