@@ -10,8 +10,10 @@ import com.zee.course.auth.payment.authpaymentservice.dto.UserTransactionRespons
 import com.zee.course.auth.payment.authpaymentservice.entity.Payment;
 import com.zee.course.auth.payment.authpaymentservice.exception.PaymentServiceException;
 import com.zee.course.auth.payment.authpaymentservice.repository.PaymentRepository;
+import com.zee.course.auth.payment.authpaymentservice.util.PaymentUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,11 +32,13 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class PaymentService {
     private final PaymentRepository paymentRepository;
+    private final PaymentUtil paymentUtil;
 
 
     @Transactional
-    public CreatePaymentResponseDto initiatePayment(CreatePaymentRequestDto createPaymentRequestDto) {
-        String initiator = "user";
+    public CreatePaymentResponseDto initiatePayment(CreatePaymentRequestDto createPaymentRequestDto,
+                                                    JwtAuthenticationToken jwtAuthenticationToken){
+        String initiator = paymentUtil.getUsernameFromAccessToken(jwtAuthenticationToken);
         boolean isExists = paymentRepository
                 .existsByTransactionReferenceAndInitiator(createPaymentRequestDto.transactionReference(), initiator);
 
@@ -59,11 +63,11 @@ public class PaymentService {
 
 
     @Transactional(readOnly = true)
-    public StatusResponseDto getPaymentStatus(String transactionReference){
+    public StatusResponseDto getPaymentStatus(String transactionReference, JwtAuthenticationToken jwtAuthenticationToken){
 
         //extract initiator and query only transactions related to initiator
         Optional<Payment> payment = paymentRepository.findByTransactionReferenceAndInitiator(
-                transactionReference, "user"
+                transactionReference, paymentUtil.getUsernameFromAccessToken(jwtAuthenticationToken)
         );
 
         if(payment.isEmpty())

@@ -24,6 +24,22 @@ spring:
     hibernate:
       ddl-auto: update
 
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          jwk-set-uri: http://127.0.0.1:8080/oauth2/jwks
+#          issuer-uri: http://127.0.0.1:8080
+#          audiences:
+#            - payment-service
+#          authorities-claim-name: authorities
+
+security:
+  jwt:
+    jwks-uri: ${JWKS_URI:http://127.0.0.1:8080/oauth2/jwks}
+    issuer: ${JWKS_ISSUER:http://127.0.0.1:8080}
+
+
 logging:
   level:
 
